@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_fields_datatable",
+  "version": "0.1.0",
+  "description": "The table editor of the Data Table custom field",
+  "license": "GPL-3.0-or-later",
+  "assets": [
+    {
+      "name": "plg_fields_datatable.editor",
+      "type": "script",
+      "uri": "plg_fields_datatable/datatable-editor.js",
+      "dependencies": ["core"],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "plg_fields_datatable.editor",
+      "type": "style",
+      "uri": "plg_fields_datatable/datatable-editor.css"
+    }
+  ]
+}

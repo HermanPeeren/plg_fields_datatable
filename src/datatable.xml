@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="fields" method="upgrade">
+	<name>plg_fields_datatable</name>
+	<author>Herman Peeren</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>Copyright (C) 2026 Yepr, Herman Peeren. All rights reserved.</copyright>
+	<license>GNU General Public License version 3 or later; see LICENSE.txt</license>
+	<authorUrl>https://yepr.nl</authorUrl>
+	<version>0.1.0</version>
+	<description>PLG_FIELDS_DATATABLE_XML_DESCRIPTION</description>
+	<namespace path="src">Yepr\Plugin\Fields\DataTable</namespace>
+	<scriptfile>script.php</scriptfile>
+
+	<files folder="plugins/fields/datatable">
+		<folder plugin="datatable">services</folder>
+		<folder>language</folder>
+		<folder>layouts</folder>
+		<folder>params</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+
+	<media folder="media/plg_fields_datatable" destination="plg_fields_datatable">
+		<folder>css</folder>
+		<folder>js</folder>
+		<filename>joomla.asset.json</filename>
+	</media>
+
+	<config>
+		<!-- The defaults for every data table field; each field can override them in its options. -->
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="default_rows"
+					type="number"
+					label="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_ROWS_LABEL"
+					description="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_ROWS_DESC"
+					default="3"
+					min="1"
+					max="50"
+					filter="integer"
+				/>
+
+				<field
+					name="default_columns"
+					type="number"
+					label="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_COLUMNS_LABEL"
+					default="3"
+					min="1"
+					max="20"
+					filter="integer"
+				/>
+
+				<field
+					name="max_rows"
+					type="number"
+					label="PLG_FIELDS_DATATABLE_PARAMS_MAX_ROWS_LABEL"
+					default="50"
+					min="1"
+					max="500"
+					filter="integer"
+				/>
+
+				<field
+					name="max_columns"
+					type="number"
+					label="PLG_FIELDS_DATATABLE_PARAMS_MAX_COLUMNS_LABEL"
+					default="10"
+					min="1"
+					max="50"
+					filter="integer"
+				/>
+
+				<field
+					name="table_class"
+					type="text"
+					label="PLG_FIELDS_DATATABLE_PARAMS_TABLE_CLASS_LABEL"
+					description="PLG_FIELDS_DATATABLE_PARAMS_TABLE_CLASS_DESC"
+					default="table"
+					validate="CssIdentifier"
+				/>
+
+				<field
+					name="responsive"
+					type="radio"
+					label="PLG_FIELDS_DATATABLE_PARAMS_RESPONSIVE_LABEL"
+					description="PLG_FIELDS_DATATABLE_PARAMS_RESPONSIVE_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

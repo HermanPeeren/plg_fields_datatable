@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	The options of one data table field, in the "Options" tab of the field.
+
+	FieldsPlugin passes each of them to the form field as an attribute of the same name. Empty
+	means "use the plugin's option" (Registry::merge() skips empty values).
+-->
+<form>
+	<fields name="fieldparams">
+		<fieldset name="fieldparams">
+			<field
+				name="default_rows"
+				type="number"
+				label="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_ROWS_LABEL"
+				description="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_ROWS_DESC"
+				min="1"
+				max="50"
+				filter="integer"
+			/>
+
+			<field
+				name="default_columns"
+				type="number"
+				label="PLG_FIELDS_DATATABLE_PARAMS_DEFAULT_COLUMNS_LABEL"
+				min="1"
+				max="20"
+				filter="integer"
+			/>
+
+			<field
+				name="max_rows"
+				type="number"
+				label="PLG_FIELDS_DATATABLE_PARAMS_MAX_ROWS_LABEL"
+				min="1"
+				max="500"
+				filter="integer"
+			/>
+
+			<field
+				name="max_columns"
+				type="number"
+				label="PLG_FIELDS_DATATABLE_PARAMS_MAX_COLUMNS_LABEL"
+				min="1"
+				max="50"
+				filter="integer"
+			/>
+
+			<field
+				name="table_class"
+				type="text"
+				label="PLG_FIELDS_DATATABLE_PARAMS_TABLE_CLASS_LABEL"
+				description="PLG_FIELDS_DATATABLE_PARAMS_TABLE_CLASS_DESC"
+				validate="CssIdentifier"
+			/>
+
+			<field
+				name="responsive"
+				type="list"
+				label="PLG_FIELDS_DATATABLE_PARAMS_RESPONSIVE_LABEL"
+				description="PLG_FIELDS_DATATABLE_PARAMS_RESPONSIVE_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="1">JYES</option>
+				<option value="0">JNO</option>
+			</field>
+		</fieldset>
+	</fields>
+</form>

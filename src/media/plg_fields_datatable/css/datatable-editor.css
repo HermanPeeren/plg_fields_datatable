@@ -1,0 +1,13 @@
+/* The table editor of the form field "datatable". */
+.datatable-editor__grid {
+  width: auto;
+  margin-bottom: .5rem;
+}
+
+.datatable-editor__grid td {
+  padding: .125rem;
+}
+
+.datatable-editor__grid input {
+  min-width: 8rem;
+}
