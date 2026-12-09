@@ -1,8 +1,8 @@
 import { defineConfig } from 'cypress';
 
 /**
- * Cypress runs against a real Joomla with the plugin installed: whether the
- * Task Scheduler offers the task type and renders its form is something only
+ * Cypress runs against a real Joomla with the plugin installed: whether the field type is offered, and
+ * how the editor and the site show a table, is something only
  * Joomla itself can answer.
  *
  * The site and the login come from `cypress.env.json`, which is git-ignored.
