@@ -3,12 +3,13 @@
  * editor works (buttons and pasting from a spreadsheet), the value is saved, and the site shows
  * an accessible table.
  *
- * The specs create a custom field "Cypress table" once (it is reused on later runs) and a new
+ * The specs create a custom field "Drink prices" once (it is reused on later runs) and a new
  * article per run. Screenshots for the documentation go to tests/cypress/screenshots.
  */
 
-const FIELD_TITLE = 'Cypress table';
-const FIELD_NAME = 'cypress-table';
+// A neutral title: it is the field's label in the documentation screenshots.
+const FIELD_TITLE = 'Drink prices';
+const FIELD_NAME = 'drink-prices';
 const EDITOR = `#jform_com_fields_${FIELD_NAME.replace(/-/g, '_')}`;
 
 const SPREADSHEET = [
@@ -59,7 +60,7 @@ describe('Data Table custom field', () => {
 
   it('edits, saves and shows a table', () => {
     cy.visit('/administrator/index.php?option=com_content&task=article.add');
-    cy.get('#jform_title').type(`Tea room prices ${Date.now()}`);
+    cy.get('#jform_title').type('Tea room prices'); // Fixed, for the screenshots: Joomla numbers the alias of a repeated title.
     cy.contains('button[role="tab"]', 'Fields').click();
 
     cy.get(EDITOR).within(() => {
@@ -79,8 +80,17 @@ describe('Data Table custom field', () => {
       cy.get('[data-role="status"]').should('contain', 'Row added');
     });
 
-    cy.get(EDITOR).scrollIntoView();
-    cy.screenshot('editor', { capture: 'viewport' });
+    // The site may have other custom fields; the screenshot shows only this one. They are hidden in
+    // the page only, for the screenshot, and shown again before saving.
+    cy.get(EDITOR).then(($editor) => {
+      const others = $editor.closest('fieldset').find('.control-group')
+        .filter((_, group) => !group.contains($editor[0]) && !$editor[0].contains(group));
+
+      cy.wrap(others).invoke('hide');
+      cy.get(EDITOR).scrollIntoView();
+      cy.screenshot('editor', { capture: 'viewport' });
+      cy.wrap(others).invoke('show');
+    });
 
     cy.contains('button', /^\s*Save\s*$/).click();
     cy.contains('Article saved');

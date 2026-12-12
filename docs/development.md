@@ -86,8 +86,10 @@ curl -u <user>:<password> http://localhost/plg_fields_datatable/joomla/api/index
 | `npx cypress run` | the Cypress specs; copy `cypress.env.json.dist` to `cypress.env.json` first |
 
 CI runs test, analyse, cs and audit on every push. Cypress needs the development site, so it is
-run by hand. It creates the field "Cypress table" once and a new article on every run, and
+run by hand. It creates the field "Drink prices" once and a new article on every run, and
 leaves screenshots of the field options, the editor and the site in `tests/cypress/screenshots`.
+The screenshots are in light mode, and the editor screenshot shows only that field: other
+custom fields on the form are hidden in the page while it is taken.
 
 ## Known limits
 
