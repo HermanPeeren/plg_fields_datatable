@@ -20,6 +20,17 @@ export default defineConfig({
     downloadsFolder: 'tests/cypress/downloads',
 
     setupNodeEvents(on, config) {
+      // Headless Electron opens a 1280x720 window, which cuts the 1280x900 viewport of the specs off
+      // at 720 pixels: the editor screenshot would lose its toolbar. Give the window room.
+      on('before:browser:launch', (browser, launchOptions) => {
+        if (browser.name === 'electron' && browser.isHeadless) {
+          launchOptions.preferences.width = 1400;
+          launchOptions.preferences.height = 1100;
+        }
+
+        return launchOptions;
+      });
+
       if (config.env.baseUrl) {
         config.baseUrl = config.env.baseUrl;
       }
