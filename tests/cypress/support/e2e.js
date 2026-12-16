@@ -15,3 +15,15 @@ beforeEach(() => {
     );
   }
 });
+
+/*
+ * Joomla's templates cross-fade from one page to the next (a CSS view transition). A screenshot
+ * taken during that fade shows the previous page through the new one, so skip the transition, on
+ * the page that is left and on the page that is shown.
+ */
+Cypress.on('window:before:load', (win) => {
+  const skip = (event) => event.viewTransition?.skipTransition();
+
+  win.addEventListener('pageswap', skip);
+  win.addEventListener('pagereveal', skip);
+});
